@@ -150,5 +150,18 @@ let q=document.getElementById('search').value.toLowerCase();
 document.querySelectorAll('.product').forEach(p=>{p.style.display=p.innerText.toLowerCase().includes(q)?'block':'none'})
 }
 </script>
+<!-- CHATBOT -->
+<div id="chatBtn" onclick="toggleChat()" style="position:fixed;right:16px;bottom:80px;background:#0b3d6e;color:#fff;padding:14px 18px;border-radius:50px;font-weight:800;z-index:999;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3)">🤖 Chat Na Sisi</div>
+<div id="chatBox" style="display:none;position:fixed;right:16px;bottom:140px;width:320px;max-width:90vw;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:999;overflow:hidden">
+<div style="background:#0b3d6e;color:#fff;padding:14px;font-weight:800">Meru Plumber Assistant <span style="float:right;cursor:pointer" onclick="toggleChat()">X</span></div>
+<div id="chatMsgs" style="padding:12px;height:260px;overflow:auto;font-size:14px"><div style="background:#eef4ff;padding:10px;border-radius:10px;margin-bottom:8px">Karibu! 👋 Uliza bei, service, au booking. Mfano: andika <b>tank, bei, leak, booking, location</b></div></div>
+<div style="display:flex;padding:8px;gap:6px"><input id="chatInput" placeholder="Andika hapa..." style="flex:1;padding:10px;border:1px solid #ddd;border-radius:20px"><button onclick="sendChat()" style="background:#f59e0b;border:0;padding:10px 14px;border-radius:20px;font-weight:800;cursor:pointer">Tuma</button></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;padding:0 8px 10px"><button onclick="quickChat('bei ya tank')">Bei ya Tank?</button><button onclick="quickChat('booking')">Book Plumber</button><button onclick="quickChat('location')">Location?</button></div>
+</div>
+<script>
+function toggleChat(){let b=document.getElementById('chatBox');b.style.display=b.style.display=='none'?'block':'none'}
+function quickChat(t){document.getElementById('chatInput').value=t;sendChat()}
+function sendChat(){let i=document.getElementById('chatInput');let q=i.value.trim().toLowerCase();if(!q)return;let m=document.getElementById('chatMsgs');m.innerHTML+='<div style="background:#fff3d6;padding:10px;border-radius:10px;margin-bottom:8px;text-align:right">'+i.value+'</div>';let a='Asante! Kwa bei kamili na booking haraka, tuma WhatsApp 0743 884 680 au bonyeza Book on WhatsApp hapo juu. Tunafika Meru Town ndani ya 30 min.';if(q.includes('tank'))a='Water Tank 1000L ni KSh 9,500, delivery bure Meru Town. Installation ni KSh 2,500. Unataka nikuwekee order?';else if(q.includes('bei')||q.includes('price'))a='Bei: Leak repair KSh 800, Tap fitting KSh 1,000, Tank installation KSh 2,500, Blocked drain KSh 1,200, Toilet set KSh 8,999, Cement KSh 750. Unataka nini?';else if(q.includes('leak'))a='Leak repair tunafanya same day, from KSh 800. Tuma location yako Meru na picha ya leak kwa WhatsApp 0743 884 680.';else if(q.includes('book'))a='Sawa! Tuma jina lako + location kwa WhatsApp 0743 884 680, tutakutumia plumber ndani ya 30 min.';else if(q.includes('location')||q.includes('wapi'))a='Tuko Meru Town, Opposite Meru Market. Tunahudumia Meru Town, Makutano, Nkubu, Maua, Timau, Chuka. Open Mon-Sat 7:30am-7:30pm, Emergency 24/7.';else if(q.includes('sasa')||q.includes('habari'))a='Poa sana! Karibu Meru Plumber & Hardware. Unahitaji plumber ama hardware leo?';m.innerHTML+='<div style="background:#eef4ff;padding:10px;border-radius:10px;margin-bottom:8px">'+a+' <br><a href="https://wa.me/254743884680">👉 Endelea WhatsApp</a></div>';i.value='';m.scrollTop=m.scrollHeight}
+</script>
 </body>
 </html>
